@@ -16,10 +16,13 @@ pip install python-lightweight-charts
 ## Minimal Example
 
 ```python
+import logging
 import pandas as pd
 from lightweight_charts import StreamChart
 
 if __name__ == '__main__':
+    logging.basicConfig(level=logging.INFO)
+
     chart = StreamChart()
 
     df = pd.read_csv('ohlcv.csv')   # time | open | high | low | close | volume
@@ -28,7 +31,7 @@ if __name__ == '__main__':
     chart.show(port=8080, block=True)
 ```
 
-When you run this, the console prints:
+When you run this (with logging configured at INFO), the console logs:
 
 ```
 Chart server running at http://127.0.0.1:8080/?token=<64-hex-chars>
@@ -36,6 +39,10 @@ Chart server running at http://127.0.0.1:8080/?token=<64-hex-chars>
 
 Open the URL in a browser to view the chart. The token is a 64-character hex secret
 that prevents unauthorised access — keep it private.
+
+`StreamChart` uses the stdlib ``logging`` module (logger
+``lightweight_charts.stream``). Host apps can attach handlers to that logger
+(or the ``lightweight_charts`` parent) to capture server messages.
 
 ## Auto-opening the browser
 
@@ -53,7 +60,7 @@ To expose the chart on your local network, bind to all interfaces:
 chart.show(host='0.0.0.0', port=8080, block=True)
 ```
 
-A security reminder will be printed. Share only the printed URL (with its token) with
+A security reminder is logged. Share only the URL (with its token) with
 trusted viewers.
 
 ## CORS for custom origins

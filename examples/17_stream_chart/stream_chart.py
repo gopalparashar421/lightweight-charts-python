@@ -10,7 +10,7 @@ How to use
 1. Run this script:
        python examples/stream_chart.py
 
-2. Open the printed URL in your browser, e.g.:
+2. Open the logged URL in your browser, e.g.:
        http://127.0.0.1:8080/
 
 Tips
@@ -21,13 +21,25 @@ Tips
 - To allow LAN / network access use host='0.0.0.0':
       chart.show(port=8080, host='0.0.0.0', block=True)
   WARNING: This exposes the server on your network.
+
+- StreamChart uses the stdlib ``logging`` module (logger name
+  ``lightweight_charts.stream``). Call ``logging.basicConfig`` so INFO
+  messages (including the server URL) appear on stderr.
 """
+
+import logging
 
 import pandas as pd
 from lightweight_charts import StreamChart
 
 
 def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+    )
+
     df = pd.read_csv("data.csv")
 
     chart = StreamChart()
