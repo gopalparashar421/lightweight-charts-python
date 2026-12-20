@@ -232,8 +232,8 @@ class SeriesCommon(_PaneBase):
             raise ValueError(
                 "Invalid 'time' values in DataFrame passed to _set_interval. "
                 "Please provide valid datetime values."
-        )
-    
+            )
+
         common_interval = df["time"].diff().value_counts()
         if common_interval.empty:
             return
@@ -656,15 +656,18 @@ class SeriesCommon(_PaneBase):
 
     def precision(self, precision: int):
         """
-        Sets the precision and minMove.\n
+        Sets the precision and minMove.
         :param precision: The number of decimal places.
         """
         min_move = 1 / (10**precision)
+        legend_precision = (
+            f"\n        {self.id}.precision = {precision}" if self is self._chart else ""
+        )
         self.run_script(
             f"""
         {self.id}.series.applyOptions({{
             priceFormat: {{precision: {precision}, minMove: {min_move}}}
-        }})"""
+        }}){legend_precision}"""
         )
         self.num_decimals = precision
 
@@ -1900,7 +1903,7 @@ class AbstractChart(Candlestick, _PaneBase):
         The pane count is fetched from JS once; the list is rebuilt on each call.
         """
         count = int(self.win.run_script_and_get(f"{self.id}.chart.panes().length"))
-        return [Pane(self, i) for i in range(count)]
+        return [Pane(self._chart, i) for i in range(count)]
 
     def swap_panes(self, first: int, second: int):
         """Swaps the panes at *first* and *second* indices."""

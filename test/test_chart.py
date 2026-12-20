@@ -29,3 +29,13 @@ def test_pane_returns_none(chart):
     """add_pane() does not return a value (returns None)."""
     result = chart.add_pane()
     assert result is None
+
+
+def test_chart_precision_updates_ohlc_legend(chart, monkeypatch):
+    scripts = []
+    monkeypatch.setattr(chart, "run_script", lambda script, *args, **kwargs: scripts.append(script))
+
+    chart.precision(5)
+
+    assert chart.num_decimals == 5
+    assert any(".precision = 5" in script for script in scripts)
